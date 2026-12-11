@@ -4,14 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OFW Custody Calendar</title>
+  <meta name="description" content="A Chrome extension that shades Google Calendar by which parent has custody, using your Our Family Wizard schedule.">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #1f2328;
+      --muted: #59636e;
+      --line: #d1d9e0;
+      --accent: #0b57d0;
+      --box: #f4f7fb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #14181d;
+        --fg: #e6e9ed;
+        --muted: #9aa5b1;
+        --line: #343b44;
+        --accent: #8ab4f8;
+        --box: #1c2229;
+      }
+    }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main { max-width: 46rem; margin: 0 auto; }
+    h1 { font-size: 1.8rem; line-height: 1.25; margin: 0 0 4px; }
+    h2 { font-size: 1.2rem; margin: 2.2rem 0 0.4rem; padding-top: 0.4rem; border-top: 1px solid var(--line); }
+    p, ul { margin: 0.6rem 0; }
+    li { margin: 0.3rem 0; }
+    a { color: var(--accent); }
+    .tagline { color: var(--muted); margin: 0 0 1.4rem; font-size: 1.1rem; }
+    figure { margin: 1.4rem 0; }
+    figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem; }
+    footer { margin-top: 2.2rem; padding-top: 0.8rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  </style>
 </head>
 <body>
   <main>
     <h1>OFW Custody Calendar</h1>
-    <p>Information about the OFW Custody Calendar project.</p>
+    <p class="tagline">See who has the kids, right inside Google Calendar.</p>
+
+    <p>OFW Custody Calendar is a Chrome extension that shades Google Calendar by which parent has custody, using your <a href="https://www.ourfamilywizard.com">Our Family Wizard</a> (OFW) schedule. Each parent gets their own OFW color, and handoffs are marked at the exact minute they happen.</p>
+
+    <figure>
+      <img src="images/screenshot.png" alt="Google Calendar week view with the background shaded in two colors for each parent's custody time, and handoff labels such as '9 AM, Jeri' and '9 AM, Tom' at the changeover times.">
+      <figcaption>Week view in Google Calendar. Demo data.</figcaption>
+    </figure>
+
+    <h2>How it works</h2>
     <ul>
-      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li>When you sign in to OFW in your browser, the extension reuses that session. It never asks for or stores your password.</li>
+      <li>It syncs your custody schedule on a timer and keeps a copy on your computer, so the colors still appear if OFW is unavailable. The data is clearly marked as out of date when it is stale.</li>
+      <li>It shades the hourly grid in week and day views, and each day in month view, with a label at every handoff.</li>
+      <li>The toolbar popup shows who has custody right now and when the schedule last synced.</li>
     </ul>
+
+    <h2>Privacy</h2>
+    <ul>
+      <li>Read-only: it only reads from OFW and never changes anything in your account.</li>
+      <li>No server, no analytics, no ads. Your data stays in your browser and is sent nowhere except OFW itself.</li>
+      <li>It does not read your Google Calendar events. It only looks at the page layout so it can draw the colors.</li>
+    </ul>
+    <p>Read the full <a href="privacy.html">Privacy Policy</a>.</p>
+
+    <footer>
+      OFW Custody Calendar is an independent, unofficial tool. It is not made, endorsed or supported by OurFamilyWizard, LLC or by Google.
+      &middot; <a href="privacy.html">Privacy Policy</a>
+    </footer>
   </main>
 </body>
 </html>
